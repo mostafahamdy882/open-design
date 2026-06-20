@@ -1,0 +1,19 @@
+{
+  "candidateId": "67e90211-ab1f-484f-b07f-67945558ffc6",
+  "projectId": "66159fc1-19e4-4f18-881a-7f915321cc5c",
+  "runId": "27b79d54-ddf5-4b51-abd1-25db460751a3",
+  "conversationId": "8cf9547d-57c6-487f-ae78-f9552d76339b",
+  "provenance": {
+    "summary": "Detected from rokzan-design-agent-prompt.md after a successful run.",
+    "detectedAt": 1781948627635
+  },
+  "sourceRefs": [
+    {
+      "kind": "file",
+      "value": "rokzan-design-agent-prompt.md",
+      "label": "rokzan-design-agent-prompt.md",
+      "size": 4429,
+      "copied": true
+    }
+  ]
+}

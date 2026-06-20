@@ -1,0 +1,22 @@
+{
+  "$schema": "https://open-design.ai/schemas/plugin.v1.json",
+  "specVersion": "1.0.0",
+  "name": "rokzan-design-agent-system-prompt-mqm6at6i",
+  "title": "Rokzan Design Agent — System Prompt",
+  "version": "0.1.0",
+  "description": "> Combined skill prompt for Claude based on the workflows used to build the Rokzan mobile prototype. > Language: English prompt core with Arabic user-facing output preferred when the user writes in Arabic.",
+  "od": {
+    "kind": "skill",
+    "taskKind": "new-generation",
+    "context": {
+      "skills": [
+        {
+          "path": "./SKILL.md"
+        }
+      ]
+    },
+    "capabilities": [
+      "prompt:inject"
+    ]
+  }
+}
