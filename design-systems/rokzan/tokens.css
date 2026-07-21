@@ -1,0 +1,63 @@
+/* design-systems/rokzan/tokens.css
+ * Structured token bindings for Rokzan.
+ * Egyptian bus booking & live tracking: deep petrol teal on warm sand, calm utility, Arabic-first RTL.
+ */
+
+:root {
+  --bg: #fafaf9;
+  --surface: #ffffff;
+  --surface-warm: #f0fdfa;
+  --fg: #1c1917;
+  --fg-2: #44403c;
+  --muted: #57534e;
+  --meta: #78716c;
+  --border: #e7e5e4;
+  --border-soft: #f5f5f4;
+  --accent: #0f766e;
+  --accent-on: #ffffff;
+  --accent-hover: #115e59;
+  --accent-active: #134e4a;
+  --success: #15803d;
+  --warn: #b45309;
+  --danger: #dc2626;
+  --font-display: "IBM Plex Sans Arabic", "IBM Plex Sans", Roboto, system-ui, sans-serif;
+  --font-body: "IBM Plex Sans Arabic", "IBM Plex Sans", Roboto, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --text-xs: 12px;
+  --text-sm: 14px;
+  --text-base: 16px;
+  --text-lg: 18px;
+  --text-xl: 22px;
+  --text-2xl: 28px;
+  --text-3xl: 36px;
+  --text-4xl: 48px;
+  --leading-body: 1.6;
+  --leading-tight: 1.2;
+  --tracking-display: 0em;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --section-y-desktop: 96px;
+  --section-y-tablet: 64px;
+  --section-y-phone: 48px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-pill: 9999px;
+  --elev-flat: none;
+  --elev-ring: 0 0 0 1px var(--border);
+  --elev-raised: 0 2px 8px rgba(28, 25, 23, 0.1);
+  --focus-ring: 0 0 0 3px color-mix(in oklab, var(--accent), transparent 70%);
+  --motion-fast: 140ms;
+  --motion-base: 200ms;
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --container-max: 1120px;
+  --container-gutter-desktop: 32px;
+  --container-gutter-tablet: 24px;
+  --container-gutter-phone: 16px;
+}
