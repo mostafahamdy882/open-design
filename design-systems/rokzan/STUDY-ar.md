@@ -35,7 +35,56 @@
 
 ## 5. اختيار Figma UI Kit (القرار)
 
-<!-- يُملأ من نتائج البحث -->
+> منهجية المسح: 19 عملية بحث/فحص شملت مواقع الموردين وFigma Community وUI8 وEnvato وأربع مراجعات شاملة لأفضل كيتات 2025–2026 (Untitled UI, Muzli, Glow UI, BeyondUI). ملاحظة شفافية: صفحات figma.com/community وui8.net بتمنع القراءة الآلية (403)، فأرقام اللايكات وبعض الأسعار متعلّمة كـ«غير مؤكد».
+
+### 5.1 القرار: طبقتين، مش كيت واحد
+
+**الأساس (Foundation): Material 3 Design Kit الرسمي من Google + نسخة M3 RTL المجتمعية + React Native Paper v5.**
+
+ده الاختيار الوحيد اللي بيحقق شروط روكزان الأربعة الصلبة كلها في نفس الوقت:
+
+| شرط روكزان | إزاي بيتحقق |
+|---|---|
+| موبايلات أندرويد رخيصة | أنماط أندرويد الأصلية (M3) — أخف وأمألف حاجة للمستخدم المصري على أجهزة ضعيفة |
+| عربي RTL | نسخة **Material 3 Design Kit RTL** المجتمعية بـVariable Modes — أندر حاجة في السوق كله ([الملف](https://www.figma.com/community/file/1521892503981160633/material-3-design-kit-rtl)) |
+| فاتح + داكن بـFigma Variables | الكيت الرسمي مبني على Styles/Variables ومساره الكامل عبر Material Theme Builder |
+| تنفيذ React Native | React Native Paper v5 بينفّذ MD3 بـRTL وAccessibility مدمجين — كل مكوّن في Figma ليه مقابل جاهز في الكود تقريبًا 1:1 (bottom sheets، chips، date pickers، tab bars، lists) |
+
+والتكلفة: **صفر جنيه**. ([الكيت الرسمي](https://www.figma.com/community/file/1035203688168086460/material-3-design-kit) · [React Native Paper](https://github.com/callstack/react-native-paper))
+
+مهم: M3 هنا **هيكل مش هوية**. إحساس «أوبر/كريم» المطلوب بييجي من طبقة توكنز روكزان (قسم 4) اللي بتتظبط فوق M3 عبر Material Theme Builder — الألوان والزوايا والخط بتاعتنا، والسلوك والمقاسات بتاعة جوجل.
+
+**طبقة التسريع (Domain patterns): شاشات جاهزة تتبني من جديد على توكنز الأساس — مش تُستخدم كما هي:**
+
+1. **Foli Bus Booking App UI Kit** (~30$ على UI8) — 120 شاشة فاتح/داكن مبنية بـVariables لمسار الحجز الكامل: بحث ← اختيار الوردية/المقعد ← تذكرة/QR ← حجوزاتي. أقرب مطابقة موجودة لسيناريو روكزان. ([UI8](https://ui8.net/arc-digital-agency/products/foli-bus-booking-app-ui-kit))
+2. **Trego Driver App** (مجاني، 58 شاشة) — أقرب مرجع مجاني لتطبيق السواق (قائمة رحلات اليوم، الأرباح، الحالة). ([الملف](https://www.figma.com/community/file/1534206367751686706/trego-ride-hailing-taxi-super-app-ui-kit-driver-app))
+3. **Transportation & Live Tracking App UI Kit** (مجاني، Trydigital) — أفضل مرجع مجاني لأنماط الخريطة الحية وETA فوق الخريطة (الشاشة الرئيسية بتاعتنا). ([الملف](https://www.figma.com/community/file/1539534137065326329/transportation-live-tracking-app-ui-kit-trydigital-solution-llp))
+
+**البديل الاحتياطي (لو فريق التنفيذ فضّل NativeWind/Tailwind بدل Paper):** gluestack-ui v3.1 Design Kit — مجاني، Variables + داكن، ومكوّنات الـFigma متولدة من مكتبة React Native نفسها (فجوة تصميم→كود شبه صفرية)، لكن من غير RTL جاهز — هيحتاج تمريرة plugin. ([الملف](https://www.figma.com/community/file/1643548953069901369/gluestack-ui-v3-1-design-kit))
+
+### 5.2 أدوات RTL الإلزامية (أيًا كان الكيت)
+
+Figma لسه من غير قلب تخطيط تلقائي للـRTL (النص بس) — فلازم تمريرة plugin في نهاية كل شاشة:
+- RTL Layout ([rtllayout.com](https://www.rtllayout.com/) · [Plugin](https://www.figma.com/community/plugin/1299598792826701614))
+- RTL Toolkit ([Plugin](https://www.figma.com/community/plugin/1644779799448694690/rtl-toolkit))
+- Arabase ([Plugin](https://www.figma.com/community/plugin/1621274617941235667/arabase))
+- ولضبط سلم الطباعة العربي: نظام Arabesq المجاني كمرجع ([الملف](https://www.figma.com/community/file/1391785269302524061/arabesq-free-arabic-design-system-v1-0)) + iOS 26 Arabic UI Kit كمرجع أنماط عربية عالية الجودة ([الملف](https://www.figma.com/community/file/1551577091973826981/ios-26-arabic-ui-kit-based-on-apple-official-library))
+
+### 5.3 اللي نتجنبه (وليه)
+
+- **Untitled UI PRO ككيت أساسي** (129$): منتج ممتاز لكن Web-first مؤكد — مفيش نسخة موبايل مخصصة حتى يوليو 2026، ولا قصة RTL، وتغطيته للموبايل «صفحات أمثلة» مش نظام bottom-sheet/خرائط/tab-bar حقيقي. مناسب لاحقًا لداشبورد الويب الإداري، مش لتطبيق خريطي RN.
+- **Ant Design Mobile for Figma**: موجه لأنماط H5/WebView الصينية، تسعير شبه اشتراك سنوي، ومكتبة RN المقابلة شبه مهجورة — طريق مسدود للتسليم.
+- **كيتات التاكسي القديمة بدون Variables** (مثل Aber 2021–2022): وضع واحد، بدون داكن، iOS فقط — إعادة تأهيلها أغلى من تجاهلها.
+- **تحذير (مش منع): Shipfaster UI** — سياسة «لا استرداد» بيعلّم عليها المراجعون كـred flag، ومبيضفش شيء فوق البدائل هنا.
+
+### 5.4 خلاصة التكلفة
+
+| البند | التكلفة |
+|---|---|
+| M3 Design Kit + RTL port + Trego + Trydigital | 0 ج.م |
+| Foli (UI8) | ~30$ لمرة واحدة |
+| Plugins RTL | مجانية في معظمها |
+| **الإجمالي** | **~30$ لمرة واحدة** — مقابل تغطية شاشات الحجز والتتبع والسواق بالكامل |
 
 ## 6. خطة التسليم للمصمم
 
